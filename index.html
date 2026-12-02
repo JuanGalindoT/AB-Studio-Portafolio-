@@ -375,6 +375,15 @@
       .contact-actions { margin-top:24px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none !important; } }
+  
+    /* ROMA live preview stays linked and keeps a branded fallback. */
+    .case-live-roma{display:block;position:relative;isolation:isolate;cursor:pointer;background:linear-gradient(140deg,#201911 0%,#705135 58%,#b78b5d 100%);color:#fff7ee}
+    .case-live-roma .case-live-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;padding:clamp(20px,4vw,45px);background:radial-gradient(circle at 80% 22%,rgba(255,234,190,.16),transparent 45%)}
+    .case-live-roma .case-live-eyebrow{font-size:.59rem;font-weight:750;letter-spacing:.17em;color:#efdfca}
+    .case-live-roma .case-live-fallback strong{font:400 clamp(2.8rem,6vw,4.8rem)/1 var(--serif);letter-spacing:-.05em;color:#fff6e9}
+    .case-live-roma .case-live-fallback small{font-size:.83rem;color:#f9e9d4}
+    .case-live-roma iframe{position:absolute;z-index:1;inset:0;width:240%;height:240%;border:0;transform:scale(.416666667);transform-origin:top left;pointer-events:none;background:transparent}
+    .case-live-roma .case-live-link{position:absolute;z-index:2;right:12px;bottom:12px;display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:#fffdf8;color:#34271c;box-shadow:0 4px 14px rgba(0,0,0,.18)}
   </style>
 </head>
 <body>
@@ -483,6 +492,21 @@
           <div class="work-head-note" data-copy="work.note">Each case explains the need, what AB Studio built, and what the deliverable makes possible. We publish business metrics only when a client has confirmed them.</div>
         </div>
         <div class="work-grid case-grid">
+          <article class="work-card case-card" data-project="roma-digital-experience">
+            <a class="case-image case-live-roma" href="https://roma-digital-experience.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open ROMA Aromas y Sabores interactive website demo in a new tab">
+              <span class="case-live-fallback" aria-hidden="true"><span class="case-live-eyebrow">AB STUDIO · RESTAURANT WEB CONCEPT</span><strong>ROMA</strong><small>Aromas y Sabores · Interactive preview</small></span>
+              <iframe src="https://roma-digital-experience.vercel.app/" loading="lazy" tabindex="-1" aria-hidden="true" title="ROMA Aromas y Sabores restaurant website preview" referrerpolicy="no-referrer"></iframe>
+              <span class="case-live-link" aria-hidden="true">↗</span>
+            </a>
+            <div class="case-content">
+              <div class="case-topline"><small data-copy="work.roma.type">Restaurant website · concept demo</small></div>
+              <h3 data-copy="work.roma.title">ROMA · Aromas y Sabores</h3>
+              <div class="case-detail"><b data-copy="work.label.need">The need</b><p data-copy="work.roma.need">Present the restaurant's identity, menu and essential visiting information in one inviting digital experience.</p></div>
+              <div class="case-detail"><b data-copy="work.label.built">What we made</b><p data-copy="work.roma.built">A responsive website concept with a categorized digital menu, featured dishes, photo gallery, location details and an interactive ordering flow.</p></div>
+              <div class="case-detail case-outcome"><b data-copy="work.label.outcome">What the demo shows</b><p data-copy="work.roma.outcome">Visitors can explore the menu, build a selection of dishes and find the restaurant's location from the same website.</p></div>
+              <div class="case-demo-links"><a class="case-demo-link" href="https://roma-digital-experience.vercel.app/" target="_blank" rel="noopener noreferrer" data-copy="work.demo.open">Open demo ↗</a></div>
+            </div>
+          </article>
           <article class="work-card case-card">
             <button class="case-image " type="button" data-lightbox-src="/assets/portfolio/cuervos-garden-website.jpg" data-aria-en="Open larger screenshot: Cuervos Garden restaurant website" data-aria-es="Ampliar captura: Sitio web del restaurante Cuervos Garden" aria-label="Open larger screenshot: Cuervos Garden restaurant website">
               <img src="/assets/portfolio/cuervos-garden-website.jpg" alt="Sitio web del restaurante Cuervos Garden" data-alt-en="Cuervos Garden restaurant website" data-alt-es="Sitio web del restaurante Cuervos Garden" loading="lazy" decoding="async">
@@ -811,8 +835,9 @@
         "services.systemTitle":"Booking & admin systems","services.systemBody":"Reservation flows, dashboards and admin tools designed around the way your business actually works.","services.systemLink":"Scope a system",
         "services.autoTitle":"Practical automation","services.autoBody":"Connect repetitive steps across forms, messages and business tools, with a human in control where it matters.","services.autoLink":"Talk through an idea",
         "work.kicker":"Selected projects",
-        "work.title":"Seven web demos.<br><em>Made for different needs.</em>",
+        "work.title":"Digital experiences.<br><em>Built for different needs.</em>",
         "work.note":"The links below open portfolio demos for review. They are reference versions, not the clients’ official live websites.",
+        "work.roma.type":"Restaurant website · concept demo","work.roma.title":"ROMA · Aromas y Sabores","work.roma.need":"Present the restaurant's identity, menu and essential visiting information in one inviting digital experience.","work.roma.built":"A responsive website concept with a categorized digital menu, featured dishes, photo gallery, location details and an interactive ordering flow.","work.roma.outcome":"Visitors can explore the menu, build a selection of dishes and find the restaurant's location from the same website.",
         "work.type.web":"Reference demo · not official","work.type.system":"Reservation system · demo","work.type.concept":"Reference demo · not official","work.type.obsrv":"Interactive streetwear showroom · concept","work.type.curiel":"Two demos · Basic + Premium",
         "work.label.need":"The need","work.label.built":"What we made","work.label.outcome":"What the demo shows",
         "work.demo.open":"Open demo ↗","work.demo.reservations":"View reservation demo ↗","work.demo.basic":"Basic version ↗","work.demo.premium":"Premium version ↗",
@@ -865,8 +890,9 @@
         "services.systemTitle":"Reservas y paneles","services.systemBody":"Flujos de reservación, tableros y herramientas administrativas diseñadas para la operación de tu negocio.","services.systemLink":"Cotizar un sistema",
         "services.autoTitle":"Automatización práctica","services.autoBody":"Conectamos pasos repetitivos entre formularios, mensajes y herramientas, con supervisión humana donde importa.","services.autoLink":"Conversar sobre una idea",
         "work.kicker":"Proyectos seleccionados",
-        "work.title":"Siete demos web.<br><em>Para necesidades distintas.</em>",
+        "work.title":"Experiencias digitales.<br><em>Para necesidades distintas.</em>",
         "work.note":"Los enlaces abren demos del portafolio para que las revisés. Son referencias, no los sitios oficiales publicados de los clientes.",
+        "work.roma.type":"Sitio web de restaurante · demo conceptual","work.roma.title":"ROMA · Aromas y Sabores","work.roma.need":"Presentar la identidad del restaurante, su menú y la información para visitarlo en una experiencia digital atractiva.","work.roma.built":"Un concepto web adaptable a móviles con carta digital por categorías, platillos destacados, galería, ubicación y un flujo interactivo para preparar pedidos.","work.roma.outcome":"Las personas pueden explorar el menú, armar una selección de platillos y encontrar la ubicación del restaurante desde el mismo sitio.",
         "work.type.web":"Demo de referencia · no oficial","work.type.system":"Demo de sistema de reservas","work.type.concept":"Demo de referencia · no oficial","work.type.obsrv":"Showroom interactivo de streetwear · concepto","work.type.curiel":"Dos demos · Básica + Premium",
         "work.label.need":"La necesidad","work.label.built":"Qué construimos","work.label.outcome":"Qué muestra la demo",
         "work.demo.open":"Abrir demo ↗","work.demo.reservations":"Ver demo de reservas ↗","work.demo.basic":"Versión básica ↗","work.demo.premium":"Versión premium ↗",
